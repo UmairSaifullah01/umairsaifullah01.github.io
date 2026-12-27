@@ -1,5 +1,15 @@
 [
   {
+    "id": 202612272,
+    "image": "./assets/images/ai-foundations-cover.svg",
+    "alt": "Illustration showing AI agent connected to memory, RAG, MCP, tools and a bot",
+    "category": "AI & Game Development",
+    "date": "2026-12-27",
+    "title": "AI Agents, Memory, RAG, MCP and Bots: A Developer's Guide",
+    "description": "A practical illustrated guide to five building blocks of AI systems, using real-world game development scenarios to explain how they work together.",
+    "markdown": "./assets/blogs/2026-12-27-ai-agents-memory-rag-mcp-bots.md"
+  },
+  {
     "id": 3,
     "image": "./assets/images/nabi-game-design-notes.svg",
     "alt": "Abstract colorful puzzle tiles on a dark background",
