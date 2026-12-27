@@ -33,7 +33,7 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.6.3/css/all.css"
     integrity="sha384-UHRtZLI+pbxtHCWp1t77Bi1L4ZtiqrqD80Kn4Z8NTSRyMA2Fd33n5dQ8lWUE00s/" crossorigin="anonymous">
-  <link href="assets/css/style.css" rel="stylesheet" />
+  <link href="assets/css/style.css?v=20261227-blog-badge" rel="stylesheet" />
   <script>
     tailwind.config = {
       darkMode: "class",
@@ -95,9 +95,12 @@
           <span class="material-symbols-outlined">work</span>
           <span class="title">Resume</span>
         </li>
-        <li onclick="showPage('blog')" class="nav-icon-item" data-section="blog" style="--i: #8B5CF6; --j: #7C3AED;">
-          <span class="material-symbols-outlined">edit</span>
-          <span class="title">Blog</span>
+        <li onclick="showPage('blog')" class="nav-icon-item" data-section="blog" style="--i: #8B5CF6; --j: #7C3AED;"
+          role="button" tabindex="0" aria-label="Blog"
+          onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }">
+          <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+          <span class="title" aria-hidden="true">Blog</span>
+          <span id="blog-new-badge" class="blog-new-badge" aria-hidden="true" hidden></span>
         </li>
         <li onclick="showPage('contact')" class="nav-icon-item" data-section="contact"
           style="--i: #8B5CF6; --j: #7C3AED;">
@@ -805,7 +808,7 @@
   </div>
 
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20261227-blog-badge"></script>
 </body>
 
 </html>

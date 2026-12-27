@@ -17,7 +17,7 @@ async function loadData() {
         const [contentRes, portfolioRes, blogsRes] = await Promise.all([
             fetch('./assets/json/content.json'),
             fetch('./assets/json/portfolio.json'),
-            fetch('./assets/json/blogs.json')
+            fetch('./assets/json/blogs.json', { cache: 'no-cache' })
         ]);
 
         if (!contentRes.ok) throw new Error(`Content JSON failed: ${contentRes.status}`);
@@ -66,6 +66,7 @@ function renderAllSections() {
         renderPortfolio();
         renderResume();
         renderBlogs();
+        updateBlogNotification();
         renderTestimonials();
         updateContact();
         renderContactInfo();
@@ -575,6 +576,53 @@ function renderResume() {
             </a>
         `).join('');
     }
+}
+
+// Blog notifications are local to each visitor's browser.
+const BLOG_SEEN_KEY = 'portfolio.seenBlogIds.v1';
+let seenBlogIds = null;
+try {
+    const saved = JSON.parse(localStorage.getItem(BLOG_SEEN_KEY));
+    if (Array.isArray(saved)) seenBlogIds = new Set(saved.map(String));
+} catch {
+    // Storage may be disabled; notifications still work for this visit.
+}
+
+function getNewBlogCount() {
+    if (!Array.isArray(blogsData)) return 0;
+    if (seenBlogIds !== null) {
+        return blogsData.filter(blog => !seenBlogIds.has(String(blog.id))).length;
+    }
+
+    // On a first visit, announce only posts from the last seven calendar days.
+    const today = Date.parse(new Date().toISOString().slice(0, 10));
+    const oldest = today - 6 * 24 * 60 * 60 * 1000;
+    return blogsData.filter(blog => {
+        const published = Date.parse(blog.date);
+        return Number.isFinite(published) && published >= oldest && published <= today;
+    }).length;
+}
+
+function updateBlogNotification() {
+    const badge = document.getElementById('blog-new-badge');
+    const nav = document.querySelector('.nav-icon-item[data-section="blog"]');
+    if (!badge || !nav) return;
+    const count = getNewBlogCount();
+    badge.hidden = count === 0;
+    badge.textContent = count > 99 ? '99+' : String(count);
+    nav.setAttribute('aria-label', count ? `Blog, ${count} new ${count === 1 ? 'post' : 'posts'}` : 'Blog');
+    nav.title = count ? `${count} new blog ${count === 1 ? 'post' : 'posts'}` : 'Blog';
+}
+
+function markBlogsSeen() {
+    if (!Array.isArray(blogsData)) return;
+    seenBlogIds = new Set(blogsData.map(blog => String(blog.id)));
+    try {
+        localStorage.setItem(BLOG_SEEN_KEY, JSON.stringify([...seenBlogIds]));
+    } catch {
+        // Keep the in-memory state when storage is unavailable.
+    }
+    updateBlogNotification();
 }
 
 // Render Blogs
@@ -1220,6 +1268,7 @@ function showPageInternal(pageId) {
 
     // Update active navigation
     updateActiveNav(pageId);
+    if (pageId === 'blog' && selectedPage) markBlogsSeen();
 }
 
 // Smooth scroll to section (kept for backward compatibility)
