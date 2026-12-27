@@ -1055,3 +1055,41 @@ details[open] {
 .nav-icons-list li.active .material-symbols-outlined {
     color: #fff;
 }
+
+/* New blog notification, matching the purple navigation accent. */
+.nav-icons-list li[data-section="blog"] {
+    overflow: visible;
+}
+
+.blog-new-badge {
+    position: absolute;
+    z-index: 4;
+    top: -5px;
+    right: -5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border: 2px solid #1e1e1e;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.55);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+}
+
+.blog-new-badge[hidden] {
+    display: none;
+}
+
+.nav-icons-list li[data-section="blog"]:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 4px;
+}
