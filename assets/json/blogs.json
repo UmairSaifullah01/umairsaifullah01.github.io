@@ -1,5 +1,15 @@
 [
   {
+    "id": 202612281,
+    "image": "./assets/images/nabi-game-design-notes.svg",
+    "alt": "Colorful puzzle tiles on a dark game design journal cover",
+    "category": "Game Analysis",
+    "date": "2026-12-28",
+    "title": "Mobile Game Design Notes: 28 December 2026",
+    "description": "Ten fresh mobile game discoveries, featuring Stamp, Ninja x Block, and Fold Out with practical prototype ideas.",
+    "markdown": "./assets/blogs/2026-12-28-mobile-game-design-notes.md"
+  },
+  {
     "id": 202612272,
     "image": "./assets/images/ai-foundations-cover.svg",
     "alt": "Illustration showing AI agent connected to memory, RAG, MCP, tools and a bot",
