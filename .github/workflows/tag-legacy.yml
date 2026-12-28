@@ -1,0 +1,24 @@
+name: Preserve HTML website v1.0
+on:
+  push:
+    branches: [nabi/tag-htmlwebsite1.0]
+permissions:
+  contents: write
+jobs:
+  tag-legacy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify and tag the original HTML production commit
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse origin/master)" = "a14ed6d068db680f34b032b66c1b489ceb138b78"
+          if git ls-remote --exit-code --tags origin refs/tags/htmlwebsite1.0 >/dev/null; then
+            test "$(git ls-remote --tags origin refs/tags/htmlwebsite1.0 | cut -f1)" = "a14ed6d068db680f34b032b66c1b489ceb138b78"
+          else
+            git tag htmlwebsite1.0 "a14ed6d068db680f34b032b66c1b489ceb138b78"
+            git push origin refs/tags/htmlwebsite1.0
+          fi
+          test "$(git ls-remote --tags origin refs/tags/htmlwebsite1.0 | cut -f1)" = "a14ed6d068db680f34b032b66c1b489ceb138b78"
